@@ -3,56 +3,363 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Théo do Corte, barbearia em Santa Maria, DF</title>
-  <meta name="description" content="Corte, barba e atitude na medida certa. Barbearia em Santa Maria, DF. Marque seu horário pelo WhatsApp.">
+  <title>Théo do Corte · Barbearia em Santa Maria</title>
+  <meta name="description" content="Corte, barba e atitude na medida certa. Escolha o corte e agende seu horário com o Théo pelo WhatsApp.">
+  <meta property="og:title" content="Théo do Corte · Barbearia em Santa Maria">
+  <meta property="og:description" content="Corte, barba e atitude na medida certa. Escolha o corte e agende pelo WhatsApp.">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Théo do Corte">
-  <meta property="og:description" content="Corte, barba e atitude na medida certa. Santa Maria, DF.">
-  <meta property="og:url" content="https://italosousadejesuscepmg-cyber.github.io/barbearia-theo-do-corte/">
   <meta property="og:image" content="https://italosousadejesuscepmg-cyber.github.io/barbearia-theo-do-corte/img/capa-link.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <!-- proposta: tirar esta linha e o aviso do rodapé quando o Théo aprovar -->
+  <!-- proposta: tirar esta linha quando o site for o oficial -->
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0a0805">
-  <link rel="icon" href="./icone.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-DaA9Z5BB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DfS6V1Vn.css">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. A abertura liga aqui, antes de qualquer arquivo, com o CSS crítico dela
+       inline (fundo preto, textura de cabelo, nome escondido até a fonte chegar); a folha do site vem em <link> -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('abertura-on');
+      // a abertura toca sempre do topo (o navegador não devolve a rolagem antiga no recarregamento)
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      // se o JS não subir em 4 s, a abertura cai e a página aparece normal
+      setTimeout(function () { if (!window.__aberturaViva) { d.classList.remove('abertura-on'); d.classList.add('abertura-fim'); } }, 4000);
+    })();
+  </script>
+  <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#070707}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}body{background:#070707;margin:0}.abertura-on body{overflow:hidden}html:not(.js-pronto) .cardapio{margin-top:0!important}.abertura-on .nav,.abertura-on [data-ui],.abertura-on .hero__p{opacity:0}.abertura-on .hero__cabelo{opacity:1}.hero__cabelo{opacity:0;background:#070707 50%/cover no-repeat;position:absolute;inset:0}.abertura-on .hero__cabelo{background-image:url(img/cabelo.webp)}</style>
+  <link rel="preload" href="./img/cabelo.webp" as="image" fetchpriority="high">
+  <script type="module" crossorigin src="./assets/index-BnHPQ--7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CmbTE7-W.css">
 </head>
 <body>
-  <main class="tela" id="topo">
-    <div class="luz" aria-hidden="true"></div>
+  <a class="pular-conteudo" href="#cardapio">Pular para os serviços</a>
 
-    <h1 class="sr">Théo do Corte, barbearia em Santa Maria, DF</h1>
-    <div class="nome nome--cima" aria-hidden="true"><span>THÉO</span></div>
-    <canvas class="cadeira" aria-hidden="true"></canvas>
-    <div class="nome nome--baixo" aria-hidden="true"><span>THÉO</span></div>
-    <div class="fio" aria-hidden="true"><i></i><b>do corte</b><i></i></div>
-    <img class="navalha" src="./img/ferramentas/navalha.webp" alt="" aria-hidden="true">
+  <header class="nav" data-tema="escuro">
+    <a class="nav__logo" href="#topo" aria-label="Théo do Corte, voltar ao início">
+      <svg class="marca" viewBox="0 0 48 20" aria-hidden="true"><use href="#marca"/></svg>
+      <span>Théo do Corte</span>
+    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#cardapio">Serviços</a>
+      <a href="#espelhos">Estilos</a>
+      <a href="#cortes">Cortes</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#endereco">Endereço</a>
+    </nav>
+    <button class="botao botao--claro botao--seta nav__cta" type="button" data-agendar>Agendar</button>
+  </header>
 
-    <header class="topo" data-ui>
-      <a class="topo__marca" href="#topo">Théo do Corte</a>
-      <nav aria-label="Links">
-        <a href="https://www.instagram.com/otheodocorte/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Th%C3%A9o%20do%20Corte%20Barbershop%2C%20Quadra%20100%20conjunto%20S%20casa%206%2C%20Santa%20Maria%2C%20Bras%C3%ADlia%2C%20DF%2C%2072500-427" target="_blank" rel="noopener">Como chegar</a>
-      </nav>
-    </header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- a marca: desenhada a partir da logo do Théo (trocar pelo arquivo oficial quando vier) -->
+      <symbol id="marca" viewBox="0 0 48 20"><g fill="currentColor"><path d="M18 6.4C17.4 2.8 20.6.7 24.4 1.3c2.3.4 4.5-.2 5.7-1.1.5 2.7-.3 4.8-1.7 6.2Z"/><path fill-rule="evenodd" d="M17.4 7.3h13.2l-.4 3.2c-.2 1-.9 1.5-1.9 1.5h-1.6c-1 0-1.6-.5-1.9-1.5L24 9.1l-.8 1.4c-.3 1-.9 1.5-1.9 1.5h-1.6c-1 0-1.7-.5-1.9-1.5Z"/><path d="M18.2 13c2.2.8 3.8-.3 5.8-.3s3.6 1.1 5.8.3L28.2 17 24 20l-4.2-3Z"/><path d="m4 2.2 2.6-1.2L16 7.2v2.4Zm40 0L41.4 1 32 7.2v2.4Z"/><path d="m16.4 11.2.6 1.5-6.2 3-.7-1.4Zm15.2 0-.6 1.5 6.2 3 .7-1.4Z"/></g><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8.3" cy="16.3" r="2.3"/><circle cx="39.7" cy="16.3" r="2.3"/></g></symbol>
+      <symbol id="seta" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="mais" viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="tesoura" viewBox="0 0 24 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M10.5 30L13 3.5M13.5 30L11 3.5"/><circle cx="7.5" cy="37.5" r="4.6"/><circle cx="16.5" cy="37.5" r="4.6"/><path d="M10.6 33.2l1.4-3.2 1.4 3.2"/></g></symbol>
+    </defs>
+  </svg>
 
-    <section class="chamada" data-ui aria-label="Agendar">
-      <p>Corte, barba e atitude na medida certa.</p>
-      <a class="botao botao--claro botao--seta" data-zap href="https://wa.me/5561994122724" target="_blank" rel="noopener">Agendar no WhatsApp</a>
+  <main id="topo">
+    <!-- HERO: abre como a tela da abertura (cabelo + pente passando) e assenta na cadeira sob o foco -->
+    <section class="hero" data-cena aria-labelledby="hero-titulo">
+      <div class="hero__fixo">
+        <div class="hero__cabelo" aria-hidden="true"></div>
+        <div class="hero__foco" aria-hidden="true"></div>
+        <svg class="hero__trilha" aria-hidden="true"></svg>
+        <img class="hero__pente" src="./img/ferramentas/pente.webp" alt="" aria-hidden="true" decoding="async">
+
+        <h1 class="hero__nome" id="hero-titulo">
+          <span class="hero__frase" data-ui>
+            <span class="hero__frase-leve">Você escolhe o corte.</span>
+            <span class="hero__frase-forte">Quem faz é o</span>
+          </span>
+          <span class="hero__p hero__p--1" data-t="théo">théo</span>
+          <span class="hero__p hero__p--2" data-t="do corte">do corte</span>
+        </h1>
+        <canvas class="hero__gl" aria-hidden="true"></canvas>
+
+        <p class="hero__status mono" data-ui><span class="ponto" aria-hidden="true"></span><span data-status>5,0 no Google · 92 avaliações</span></p>
+        <div class="hero__base" data-ui>
+          <p class="hero__texto">Corte, barba e atitude na medida certa. <strong>Escolha o corte e mande o pedido direto no WhatsApp.</strong></p>
+          <div class="hero__botoes">
+            <button class="botao botao--claro botao--seta" type="button" data-agendar>Agendar horário</button>
+            <a class="botao botao--linha" href="#cortes">Ver cortes</a>
+          </div>
+        </div>
+
+        <div class="abertura__ui" aria-hidden="true">
+          <p class="abertura__canto abertura__canto--se mono">Théo do Corte</p>
+          <button class="abertura__pular mono" type="button" tabindex="-1">Pular →</button>
+          <p class="abertura__canto abertura__canto--ie mono">Corte · barba · atitude</p>
+          <p class="abertura__canto abertura__canto--id mono">Pente <b data-contador>#8</b></p>
+        </div>
+      </div>
     </section>
 
-    <dl class="dados" data-ui>
-      <div><dt class="sr">Avaliação</dt><dd><strong>5,0 no Google</strong>92 avaliações</dd></div>
-      <div><dt class="sr">Horário</dt><dd><strong>Segunda a sexta, 9h às 20h</strong>Sábado, 8h às 20h</dd></div>
-      <div><dt class="sr">Endereço</dt><dd><strong>Santa Maria, DF</strong>Quadra 100, conj. S, casa 6</dd></div>
-    </dl>
+    <!-- #0 O CARDÁPIO: serviços numerados como os pentes da máquina; a ferramenta do serviço segue o cursor -->
+    <section class="cardapio secao secao--clara" id="cardapio" aria-labelledby="cardapio-titulo">
+      <div class="secao__miolo">
+        <p class="rotulo mono">#0 · Cardápio</p>
+        <h2 class="titulo" id="cardapio-titulo" data-titulo><span class="leve">Todo corte</span> <span class="forte">tem um número.</span></h2>
+        <p class="secao__texto">Escolha o serviço e toque em agendar. O pedido já chega pronto no WhatsApp do Théo.</p>
+        <ol class="cardapio__lista" data-lista>
+          <li class="linha" data-servico="0" data-ferramenta="maquina">
+            <span class="linha__num">#0</span>
+            <span class="linha__nome"><strong>Degradê</strong><small>zero embaixo, esfumado até a altura que você quiser</small></span>
+            <span class="linha__tempo mono">máquina</span>
+            <span class="linha__preco">Consulte</span>
+            <button class="pilula" type="button" data-agendar="0">Agendar</button>
+          </li>
+          <li class="linha" data-servico="1" data-ferramenta="tesoura">
+            <span class="linha__num">#1</span>
+            <span class="linha__nome"><strong>Corte social</strong><small>na tesoura, alinhado e fácil de arrumar em casa</small></span>
+            <span class="linha__tempo mono">tesoura</span>
+            <span class="linha__preco">Consulte</span>
+            <button class="pilula" type="button" data-agendar="1">Agendar</button>
+          </li>
+          <li class="linha" data-servico="2" data-ferramenta="navalha">
+            <span class="linha__num">#2</span>
+            <span class="linha__nome"><strong>Desenho na navalha</strong><small>risco, freestyle: você traz a ideia</small></span>
+            <span class="linha__tempo mono">navalha</span>
+            <span class="linha__preco">Consulte</span>
+            <button class="pilula" type="button" data-agendar="2">Agendar</button>
+          </li>
+          <li class="linha" data-servico="3" data-ferramenta="pincel">
+            <span class="linha__num">#3</span>
+            <span class="linha__nome"><strong>Barba</strong><small>desenho, linha e acabamento</small></span>
+            <span class="linha__tempo mono">pincel</span>
+            <span class="linha__preco">Consulte</span>
+            <button class="pilula" type="button" data-agendar="3">Agendar</button>
+          </li>
+          <li class="linha" data-servico="4" data-ferramenta="pente">
+            <span class="linha__num">#4</span>
+            <span class="linha__nome"><strong>Cabelo e barba</strong><small>os dois na mesma cadeira, no mesmo horário</small></span>
+            <span class="linha__tempo mono">pente</span>
+            <span class="linha__preco">Consulte</span>
+            <button class="pilula" type="button" data-agendar="4">Agendar</button>
+          </li>
+          <li class="linha" data-servico="5" data-ferramenta="maquina">
+            <span class="linha__num">#5</span>
+            <span class="linha__nome"><strong>Corte infantil</strong><small>o mesmo capricho, no tamanho deles</small></span>
+            <span class="linha__tempo mono">máquina</span>
+            <span class="linha__preco">Consulte</span>
+            <button class="pilula" type="button" data-agendar="5">Agendar</button>
+          </li>
+          <li class="linha" data-servico="6" data-ferramenta="aparador">
+            <span class="linha__num">#6</span>
+            <span class="linha__nome"><strong>Pezinho e contorno</strong><small>nuca e contorno em dia entre um corte e outro</small></span>
+            <span class="linha__tempo mono">aparador</span>
+            <span class="linha__preco">Consulte</span>
+            <button class="pilula" type="button" data-agendar="6">Agendar</button>
+          </li>
+        </ol>
+        <p class="cardapio__pe mono">Serviços e valores: confirme com o Théo no WhatsApp</p>
+      </div>
+      <div class="cardapio__ferramenta" aria-hidden="true"></div>
+    </section>
+
+    <!-- #1 POR QUE AGENDAR: a frase no meio; relógio, pomada e borrifador giram em volta e trocam o dado de baixo -->
+    <section class="manifesto secao--clara" id="porque" data-cena aria-labelledby="manifesto-titulo">
+      <div class="manifesto__fixo">
+        <p class="rotulo mono manifesto__rotulo">#1 · Por que agendar aqui</p>
+        <canvas class="manifesto__gl manifesto__gl--fundo" aria-hidden="true"></canvas>
+        <h2 class="manifesto__frase" id="manifesto-titulo" data-titulo>
+          <span class="leve">Ninguém merece mandar direct à meia-noite por</span>
+          <span class="forte">um horário às 14h.</span>
+        </h2>
+        <canvas class="manifesto__gl manifesto__gl--frente"></canvas>
+        <div class="manifesto__pilula" aria-live="polite">
+          <span class="manifesto__grande" data-fato-grande>24 h</span>
+          <span class="manifesto__legenda mono" data-fato-legenda>o site recebe pedido até de madrugada</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- #2 AS CADEIRAS: quatro espelhos com luminária; o escolhido abre e acende -->
+    <section class="espelhos secao secao--escura" id="espelhos" data-cena aria-labelledby="espelhos-titulo">
+      <div class="espelhos__fixo">
+        <div class="secao__miolo">
+          <p class="rotulo mono">#2 · Os estilos</p>
+          <h2 class="titulo" id="espelhos-titulo" data-titulo><span class="leve">Quatro espelhos.</span> <span class="forte">Qual é o seu?</span></h2>
+          <p class="secao__texto">Escolha um espelho para acender a luz dele. Imagens ilustrativas: as fotos dos cortes do Théo entram aqui.</p>
+          <div class="espelhos__fila" role="tablist" aria-label="Estilos">
+            <button class="espelho is-ativo" type="button" role="tab" aria-selected="true" data-estilo="0">
+              <span class="espelho__luminaria" aria-hidden="true"><i></i></span>
+              <span class="espelho__vidro"><img src="./img/espelho-1.webp" alt="Corte baixo com linhas desenhadas na lateral" loading="lazy" decoding="async"></span>
+              <span class="espelho__info"><span class="espelho__num">#1</span><span class="espelho__nome">Desenho</span><span class="espelho__extra mono">Risco e freestyle na navalha</span></span>
+            </button>
+            <button class="espelho" type="button" role="tab" aria-selected="false" data-estilo="1">
+              <span class="espelho__luminaria" aria-hidden="true"><i></i></span>
+              <span class="espelho__vidro"><img src="./img/espelho-2.webp" alt="Degradê com contorno marcado, de lado" loading="lazy" decoding="async"></span>
+              <span class="espelho__info"><span class="espelho__num">#2</span><span class="espelho__nome">Degradê</span><span class="espelho__extra mono">Esfumado com contorno marcado</span></span>
+            </button>
+            <button class="espelho" type="button" role="tab" aria-selected="false" data-estilo="2">
+              <span class="espelho__luminaria" aria-hidden="true"><i></i></span>
+              <span class="espelho__vidro"><img src="./img/espelho-3.webp" alt="Corte na tesoura visto de costas" loading="lazy" decoding="async"></span>
+              <span class="espelho__info"><span class="espelho__num">#3</span><span class="espelho__nome">Social</span><span class="espelho__extra mono">Na tesoura, nuca bem acabada</span></span>
+            </button>
+            <button class="espelho" type="button" role="tab" aria-selected="false" data-estilo="3">
+              <span class="espelho__luminaria" aria-hidden="true"><i></i></span>
+              <span class="espelho__vidro"><img src="./img/espelho-4.webp" alt="Barba cheia desenhada, de lado" loading="lazy" decoding="async"></span>
+              <span class="espelho__info"><span class="espelho__num">#4</span><span class="espelho__nome">Barba</span><span class="espelho__extra mono">Volume, linha e acabamento</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORTES: filtro por barbeiro; a foto vira de costas no hover (no toque, no toque) -->
+    <section class="cortes secao secao--escura" id="cortes" aria-labelledby="cortes-titulo">
+      <div class="secao__miolo">
+        <h2 class="sr" id="cortes-titulo">Cortes do Théo</h2>
+        <div class="filtros" role="group" aria-label="Filtrar cortes por estilo">
+          <button class="filtro is-ativo" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button class="filtro" type="button" data-filtro="degrade" aria-pressed="false">Degradê</button>
+          <button class="filtro" type="button" data-filtro="desenho" aria-pressed="false">Desenho</button>
+          <button class="filtro" type="button" data-filtro="social" aria-pressed="false">Social</button>
+          <button class="filtro" type="button" data-filtro="barba" aria-pressed="false">Barba</button>
+        </div>
+        <ul class="cortes__grade">
+          <li class="corte" data-barbeiro="desenho">
+            <button class="corte__foto" type="button" aria-label="Risco na lateral: ver de perto">
+              <img class="corte__frente" src="./img/cortes/corte-1-frente.webp" alt="Corte baixo com um risco curvo na lateral" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-1-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de perto</span>
+            </button>
+            <div class="corte__pe"><h3>Risco na lateral</h3><span class="corte__preco mono">desenho</span><button class="corte__agendar mono" type="button" data-agendar="2" data-corte="Risco na lateral">Agendar este corte</button></div>
+          </li>
+          <li class="corte" data-barbeiro="degrade">
+            <button class="corte__foto" type="button" aria-label="Degradê com textura: ver de perto">
+              <img class="corte__frente" src="./img/cortes/corte-2-frente.webp" alt="Degradê com textura em cima, de lado" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-2-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de perto</span>
+            </button>
+            <div class="corte__pe"><h3>Degradê com textura</h3><span class="corte__preco mono">degradê</span><button class="corte__agendar mono" type="button" data-agendar="0" data-corte="Degradê com textura">Agendar este corte</button></div>
+          </li>
+          <li class="corte" data-barbeiro="barba">
+            <button class="corte__foto" type="button" aria-label="Barba alinhada: ver de perto">
+              <img class="corte__frente" src="./img/cortes/corte-3-frente.webp" alt="Barba curta com linha marcada, de lado" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-3-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de perto</span>
+            </button>
+            <div class="corte__pe"><h3>Barba alinhada</h3><span class="corte__preco mono">barba</span><button class="corte__agendar mono" type="button" data-agendar="3" data-corte="Barba alinhada">Agendar este corte</button></div>
+          </li>
+          <li class="corte" data-barbeiro="desenho">
+            <button class="corte__foto" type="button" aria-label="Freestyle: ver de perto">
+              <img class="corte__frente" src="./img/cortes/corte-4-frente.webp" alt="Desenho de estrelas na lateral da cabeça" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-4-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de perto</span>
+            </button>
+            <div class="corte__pe"><h3>Freestyle</h3><span class="corte__preco mono">desenho</span><button class="corte__agendar mono" type="button" data-agendar="2" data-corte="Freestyle">Agendar este corte</button></div>
+          </li>
+          <li class="corte" data-barbeiro="social">
+            <button class="corte__foto" type="button" aria-label="Social na tesoura: ver de perto">
+              <img class="corte__frente" src="./img/cortes/corte-5-frente.webp" alt="Corte social penteado para o lado" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-5-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de perto</span>
+            </button>
+            <div class="corte__pe"><h3>Social na tesoura</h3><span class="corte__preco mono">tesoura</span><button class="corte__agendar mono" type="button" data-agendar="1" data-corte="Social na tesoura">Agendar este corte</button></div>
+          </li>
+          <li class="corte" data-barbeiro="social">
+            <button class="corte__foto" type="button" aria-label="Penteado para trás: ver de perto">
+              <img class="corte__frente" src="./img/cortes/corte-6-frente.webp" alt="Cabelo penteado para trás, de lado" loading="lazy" decoding="async">
+              <img class="corte__costas" src="./img/cortes/corte-6-costas.webp" alt="" loading="lazy" decoding="async">
+              <span class="corte__dica mono">Ver de perto</span>
+            </button>
+            <div class="corte__pe"><h3>Penteado para trás</h3><span class="corte__preco mono">tesoura</span><button class="corte__agendar mono" type="button" data-agendar="1" data-corte="Penteado para trás">Agendar este corte</button></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- #6 ONDE FICA: endereço, horário (hoje marcado) e o mapa desenhado com o caminho do metrô -->
+    <section class="endereco secao secao--escura" id="endereco" aria-labelledby="endereco-titulo">
+      <div class="secao__miolo endereco__miolo">
+        <div class="endereco__texto">
+          <p class="rotulo mono">#3 · Onde fica</p>
+          <h2 class="titulo titulo--duas" id="endereco-titulo" data-titulo><span class="leve">Chega mais,</span> <span class="forte">senta aí.</span></h2>
+          <address class="endereco__lugar">Quadra 100, conjunto S, casa 6<br>Santa Maria, DF<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Th%C3%A9o+do+Corte+Barbershop+Santa+Maria+DF" target="_blank" rel="noopener" class="endereco__fone">Como chegar</a><br><a href="https://wa.me/" target="_blank" rel="noopener" class="endereco__fone" data-zap>Chamar no WhatsApp</a></address>
+          <dl class="horario mono">
+            <div data-dias="1-5"><dt>Seg – sex</dt><dd>9h às 20h</dd></div>
+            <div data-dias="6"><dt>Sábado</dt><dd>8h às 20h</dd></div>
+            <div data-dias="0"><dt>Domingo</dt><dd>Fechado</dd></div>
+          </dl>
+          <p class="adesivo mono">Agende seu horário</p>
+        </div>
+        <figure class="mapa">
+          <svg class="mapa__svg" viewBox="0 0 600 520" role="img" aria-label="Mapa ilustrativo com o caminho até a Théo do Corte">
+            <g class="mapa__ruas" fill="none" stroke-linecap="round">
+              <path d="M-40 150 L640 -60"/><path d="M-40 380 L640 170"/><path d="M-40 610 L640 400"/>
+              <path d="M60 -40 L380 560"/><path d="M300 -40 L620 560"/><path d="M-120 60 L200 660"/>
+              <path class="fina" d="M-40 265 L640 55"/><path class="fina" d="M-40 495 L640 285"/>
+            </g>
+            <path class="mapa__rota" d="M150 372 L262 337 L335 314 L428 287" fill="none"/>
+            <g class="mapa__metro"><circle cx="150" cy="372" r="11"/><text class="mono" x="132" y="410">Você</text></g>
+            <g class="mapa__nos"><circle class="mapa__pulso" cx="452" cy="280" r="26"/><circle cx="452" cy="280" r="26"/><text class="mono" x="392" y="336">Théo do Corte</text></g>
+          </svg>
+          <figcaption class="mono">Mapa ilustrativo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ANTES DE AGENDAR: o título sai do desfoque; perguntas em acordeão; a vaga para barbeiros -->
+    <section class="duvidas secao secao--escura" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="secao__miolo duvidas__miolo">
+        <h2 class="titulo duvidas__titulo" id="duvidas-titulo" data-titulo="desfoque"><span class="leve">Antes de</span> <span class="forte">agendar.</span></h2>
+        <div class="acordeao">
+          <details><summary>Como eu agendo?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Escolha o serviço, o dia e o horário aqui no site. No fim, o pedido abre pronto no WhatsApp: é só enviar.</p></div></details>
+          <details><summary>Quando o horário está confirmado?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Quando o Théo responder a sua mensagem. O site manda o pedido, quem confirma a agenda é o Théo.</p></div></details>
+          <details><summary>Posso levar uma foto de referência?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Pode e ajuda muito. Envie a foto na mesma conversa do WhatsApp, junto com o pedido.</p></div></details>
+          <details><summary>Dá para pedir um desenho diferente?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Dá para conversar. Conte a ideia no campo de observação do agendamento ou escolha um dos cortes da galeria como ponto de partida.</p></div></details>
+          <details><summary>E se eu precisar remarcar?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Avise pela mesma conversa do WhatsApp assim que souber, e combine outro horário.</p></div></details>
+        </div>
+      </div>
+      <div class="secao__miolo">
+        <aside class="vaga">
+          <svg class="vaga__icone" viewBox="0 0 24 48" aria-hidden="true"><use href="#tesoura"/></svg>
+          <p><span class="leve">Viu um corte e gostou?</span> <strong>Mande a foto e peça igual.</strong></p>
+          <a class="botao botao--linha botao--pequeno" href="https://wa.me/" target="_blank" rel="noopener" data-zap>Mandar foto</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FECHO: o próximo horário de verdade e o nome inteiro, aceso pelo foco -->
+    <section class="fecho secao--escura" id="fecho" data-fecho aria-labelledby="fecho-titulo">
+      <div class="secao__miolo fecho__linha">
+        <h2 class="fecho__titulo" id="fecho-titulo" data-titulo><span class="leve" data-fecho-leve>A cadeira te espera.</span> <span class="forte" data-fecho-hora>Bora marcar?</span></h2>
+        <button class="botao botao--claro botao--seta" type="button" data-agendar>Agendar horário</button>
+      </div>
+    </section>
   </main>
 
-  <footer class="aviso">Proposta de site criada por Ítalo Sousa. Ainda não é o site oficial da barbearia. Cadeira 3D: <a href="https://sketchfab.com/3d-models/barber-chair-b608436ca02d40c6a914fca72f7b3619" target="_blank" rel="noopener">“Barber Chair”</a>, de sweedboy69 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</footer>
+  <footer class="rodape">
+    <p class="rodape__nome" aria-hidden="true"><span>théo</span> <span>do corte</span></p>
+    <div class="rodape__pe">
+      <nav class="rodape__links" aria-label="Rodapé">
+        <a href="#cardapio">Serviços</a><a href="#espelhos">Estilos</a><a href="#cortes">Cortes</a><a href="#endereco">Endereço</a><a href="#duvidas">Dúvidas</a>
+      </nav>
+      <p class="rodape__nota mono">Proposta de site criada por Ítalo Sousa. Ainda não é o site oficial. Imagens de cortes ilustrativas.</p>
+      <p class="rodape__nota mono">Théo do Corte · Cadeira 3D: “Barber Chair”, de sweedboy69 (CC BY 4.0)</p>
+    </div>
+  </footer>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="seta" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+  <!-- AGENDAMENTO: gaveta em três passos; o conteúdo é montado pelo src/agenda.js -->
+  <div class="agenda" hidden>
+    <div class="agenda__veu" data-fechar></div>
+    <aside class="agenda__gaveta" role="dialog" aria-modal="true" aria-labelledby="agenda-titulo">
+      <header class="agenda__topo">
+        <p class="agenda__passo mono" data-passo-rotulo>Passo 1 de 3</p>
+        <h2 class="agenda__titulo" id="agenda-titulo" data-passo-titulo>Escolha o serviço</h2>
+        <span class="agenda__barra" aria-hidden="true"><i></i></span>
+        <button class="agenda__fechar" type="button" data-fechar aria-label="Fechar o agendamento"><svg viewBox="0 0 16 16"><use href="#mais"/></svg></button>
+      </header>
+      <div class="agenda__corpo" data-corpo></div>
+      <footer class="agenda__rodape">
+        <p class="agenda__resumo mono" data-resumo>Nada escolhido ainda</p>
+        <button class="agenda__voltar" type="button" data-voltar>Voltar</button>
+        <button class="botao botao--claro botao--pequeno agenda__seguir" type="button" data-seguir disabled>Continuar</button>
+      </footer>
+    </aside>
+  </div>
+
 </body>
 </html>
